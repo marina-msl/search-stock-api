@@ -44,7 +44,8 @@ public class SecurityConfig {
     }
 
     @Bean
-    JwtDecoder jwtDecoder(@Value("${jwt.secret}") String secret, @Value("${jwt.issuer.uri") String issuer,
+    JwtDecoder jwtDecoder(@Value("${jwt.secret}") String secret,
+                          @Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri}") String issuer,
                           @Value("${jwt.audience") String audience) {
         byte[] keyBytes = Base64.getDecoder().decode(secret);
         SecretKey key = new SecretKeySpec(keyBytes, "HmacSHA256");
